@@ -13,7 +13,7 @@ public class Travessia
     public int Final, Altura, Total;
     int tolerancia, pedido, parcial;
 
-    public Travessia() { Montar(); Estado = 0; }
+    public Travessia() { Vidas = 3; Montar(); Estado = 0; }
 
     void Trecho(int x, int y, int largura, bool pedra, bool guarda)
     {
@@ -131,3 +131,4 @@ public class Travessia
         { Estado=Fase==2?5:3; Pontos+=250; Som=4; }
     }
 }
+
