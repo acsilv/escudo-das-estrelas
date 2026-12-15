@@ -50,7 +50,33 @@ public static class PrepararProjeto
         EditorSceneManager.SaveScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene(), "Assets/Scenes/Jogo.unity");
         EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene("Assets/Scenes/Jogo.unity", true) };
         AssetDatabase.Refresh();
-        EditorUtility.DisplayDialog("Projeto preparado", "Abra Assets/Scenes/Jogo.unity e pressione Play. A fase e os objetos serão criados automaticamente.", "OK");
+        if (!Application.isBatchMode && !exportando)
+            EditorUtility.DisplayDialog("Projeto preparado", "Abra Assets/Scenes/Jogo.unity e pressione Play. A fase e os objetos serão criados automaticamente.", "OK");
+    }
+
+    private static bool exportando;
+
+    [MenuItem("Escudo das Estrelas/Exportar Windows e ZIP")]
+    public static void Exportar()
+    {
+        if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+        exportando = true;
+        try
+        {
+            PlayerSettings.productName = "Escudo das Estrelas";
+            PlayerSettings.companyName = "Escudo das Estrelas";
+            Preparar();
+            string pasta = Path.GetFullPath(Path.Combine(Application.dataPath, "../../Exportacoes", System.DateTime.Now.ToString("yyyyMMdd-HHmmss")));
+            Directory.CreateDirectory(pasta);
+            string executavel = Path.Combine(pasta, "Escudo.exe");
+            var resultado = BuildPipeline.BuildPlayer(new[] { "Assets/Scenes/Jogo.unity" }, executavel, BuildTarget.StandaloneWindows64, BuildOptions.None);
+            if (resultado.summary.result != UnityEditor.Build.Reporting.BuildResult.Succeeded || !File.Exists(executavel))
+                throw new System.Exception("A exportação falhou. Consulte o Console da Unity.");
+            System.IO.Compression.ZipFile.CreateFromDirectory(pasta, pasta + ".zip");
+            Debug.Log("Jogo exportado em " + pasta + ".zip");
+            if (!Application.isBatchMode) EditorUtility.RevealInFinder(pasta + ".zip");
+        }
+        finally { exportando = false; }
     }
 
     private static AnimatorState CriarEstado(AnimatorStateMachine maquina, string nome, float[] escalas, float duracao)

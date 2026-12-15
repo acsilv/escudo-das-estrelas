@@ -1,41 +1,31 @@
 # Escudo das Estrelas
 
-Execute Compilar.cmd e abra Escudo.exe no Windows e pressione Enter. O objetivo é devolver as luzes aos três faróis. Recolha todos os cristais de cada ilha e chegue à torre iluminada. Cada cristal vale 100 pontos e cada farol vale 250.
+Jogo de plataforma 2D em Unity 6. O explorador recolhe cristais e acende os faróis de três ilhas. Sentinelas patrulham os caminhos e as escadas conectam passarelas.
+
+## Jogar no Windows
+
+Extraia todo o conteúdo de Escudo-das-Estrelas-Windows-Unity.zip. Abra Escudo.exe dentro da pasta extraída e mantenha os demais arquivos junto dele.
 
 | Tecla | Ação |
 |---|---|
-| A e D ou setas | Caminhar |
-| Shift | Correr enquanto se desloca |
-| Espaço | Saltar |
-| W e S ou setas verticais | Subir e descer perto da escada |
-| C | Alternar entre quatro cores de capa |
-| M | Ligar ou desligar o som |
-| Esc | Pausar ou continuar |
 | Enter | Iniciar, avançar ou tentar novamente |
+| A/D ou setas | Mover |
+| Shift | Correr |
+| Espaço | Pular |
+| W/S | Escalar perto da escada |
+| C | Trocar a cor da capa |
+| M | Ativar ou desativar o som |
+| Esc | Pausar |
 
-Na escada, solte as teclas laterais e segure W. Para os vãos maiores, mantenha Shift e salte perto da borda. Ao perder as três vidas, Enter reinicia a ilha e recupera a pontuação que você tinha ao chegar nela.
+## Abrir o projeto
 
-## Personalização
+No Unity Hub, adicione a pasta ProjetoUnity e abra com Unity 6000.0.63f1. Abra Assets/Scenes/Jogo.unity e pressione Play. Para exportar, use Escudo das Estrelas > Exportar Windows e ZIP.
 
-Em ProjetoUnity/Assets/Scripts, edite Travessia.cs para mudar nomes, velocidade, impulso e fases. Cada chamada de Trecho recebe posição horizontal, altura na tela, largura, presença de cristal e presença de sentinela. O eixo vertical cresce para baixo. Paisagem.cs contém as paletas e o desenho dos personagens. Melodia.cs contém as notas. Os visuais e sons são originais e gerados pelo código. Execute Compilar.cmd com o jogo fechado para atualizar a edição Windows em um computador com .NET Framework 4.x de 64 bits.
+## Organização
 
-## Unity e entrega
+- ProjetoUnity/Assets/Scripts contém as regras, o desenho, a entrada e a síntese de áudio.
+- ProjetoUnity/Assets/Resources contém os clipes e controladores de animação.
+- ProjetoUnity/Assets/Editor contém a preparação e exportação.
+- Capturas reúne imagens das três fases, menu e conclusão.
 
-Abra ProjetoUnity pelo Unity Hub com Unity 6. Use o sistema de entrada clássico ou Both. Na barra superior, escolha Escudo das Estrelas > Preparar projeto. O comando cria os controladores de animação e uma cena vazia que o jogo preenche ao iniciar. Pressione Play. Para exportar, abra File > Build Profiles, selecione Windows, confira a cena Jogo e use Build em uma pasta nova. Teste e compacte a pasta inteira.
-
-Escudo.exe é uma edição independente em Windows Forms para testar as regras. A apresentação gráfica e o áudio usam adaptadores próprios em cada plataforma. Para a entrega acadêmica, use a exportação da Unity. Inclua no GitHub o projeto gerado, este README e imagens das três fases em Capturas. Entregue o PDF, o ZIP da exportação e os links do repositório e do vídeo.
-
-## Pitch de até quatro minutos
-
-Nos primeiros 30 segundos, apresente o explorador e os três faróis. Até dois minutos, mostre uma coleta, uma escalada e um salto longo nas ilhas. Até três minutos, demonstre o painel, o dano e a troca de capa. No último minuto, mostre o Animator, explique a tolerância do salto e comente o que você ajustou nos testes.
-
-## Imagens da partida
-
-As imagens foram renderizadas pela edição Windows durante uma partida automatizada com as sentinelas ativas. A partida recolheu 14 cristais e acendeu três faróis, totalizando 2.150 pontos.
-
-![Menu](Capturas/00-Menu.png)
-![Cais da Lua](Capturas/01-CAIS%20DA%20LUA.png)
-![Minas de Sal](Capturas/02-MINAS%20DE%20SAL.png)
-![Farol do Norte](Capturas/03-FAROL%20DO%20NORTE.png)
-![Vitória](Capturas/04-Final.png)
-
+Os valores de movimento e os trechos das fases estão em Travessia.cs. As paletas estão em Paisagem.cs e as notas em Melodia.cs. Os arquivos usam nomes em português.
